@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>少爷 - 泉信杜兰特</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --pink-light: #FFB6C1;
+            --pink-main: #FF69B4;
+            --pink-dark: #FF1493;
+            --pink-deep: #DB7093;
+            --gold: #FFD700;
+            --rose-gold: #E8B4B8;
+            --bg-dark: #1a1a2e;
+            --bg-purple: #16213e;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-purple) 50%, #0f0f23 100%);
+            overflow-x: hidden;
+            color: #fff;
+            position: relative;
+        }
+
+        /* ==================== 欢迎页面 ==================== */
+        .welcome-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-purple) 100%);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+            overflow: hidden;
+        }
+
+        .welcome-page.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* 粉色光晕背景 */
+        .pink-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            pointer-events: none;
+        }
+
+        .glow-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 105, 180, 0.15);
+            top: -100px;
+            left: -100px;
+        }
+
+        .glow-2 {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 20, 147, 0.1);
+            bottom: -50px;
+            right: -50px;
+        }
+
+        .glow-3 {
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 182, 193, 0.2);
+            top: 50%;
+            left: 30%;
+        }
+
+        /* 欢迎页标题 */
+        .welcome-content {
+            text-align: center;
+            z-index: 10;
+            padding: 0 20px;
+        }
+
+        .welcome-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(48px, 12vw, 80px);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--pink-light) 0%, var(--pink-main) 50%, var(--pink-dark) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(255, 105, 180, 0.5);
+            margin-bottom: 15px;
+            animation: title-glow 3s ease-in-out infinite;
+        }
+
+        @keyframes title-glow {
+            0%, 100% { filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.5)); }
+            50% { filter: drop-shadow(0 0 40px rgba(255, 105, 180, 0.8)); }
+        }
+
+        .welcome-subtitle {
+            font-size: 18px;
+            letter-spacing: 8px;
+            color: var(--rose-gold);
+            margin-bottom: 50px;
+            opacity: 0.8;
+        }
+
+        /* 篮筐容器 - 右侧 */
+        .hoop-container {
+            position: absolute;
+            right: 5%;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 200px;
+            height: 280px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .hoop-container:hover {
+            transform: translateY(-50%) scale(1.05);
+        }
+
+        /* 篮板 */
+        .backboard {
+            width: 160px;
+            height: 100px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(240,240,240,0.9) 100%);
+            border: 4px solid var(--pink-dark);
+            border-radius: 5px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow:
+                0 5px 30px rgba(255, 20, 147, 0.3),
+                inset 0 0 20px rgba(255, 105, 180, 0.1);
+        }
+
+        .backboard-inner {
+            width: 80px;
+            height: 60px;
+            border: 3px solid var(--pink-main);
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+
+        /* 篮筐 */
+        .rim {
+            width: 70px;
+            height: 12px;
+            background: linear-gradient(90deg, var(--pink-dark) 0%, #ff6b9d 50%, var(--pink-dark) 100%);
+            border-radius: 6px;
+            position: absolute;
+            top: 95px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 3px 15px rgba(255, 20, 147, 0.5);
+        }
+
+        /* 篮网 */
+        .net {
+            position: absolute;
+            top: 105px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 80px;
+            overflow: hidden;
+        }
+
+        .net-string {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background: linear-gradient(180deg,
+                rgba(255,255,255,0.9) 0%,
+                rgba(255,182,193,0.7) 50%,
+                rgba(255,105,180,0.3) 100%);
+            transform-origin: top center;
+        }
+
+        /* 生成网绳 */
+        .net-string:nth-child(1) { left: 5px; transform: rotate(-15deg); }
+        .net-string:nth-child(2) { left: 12px; transform: rotate(-10deg); }
+        .net-string:nth-child(3) { left: 19px; transform: rotate(-5deg); }
+        .net-string:nth-child(4) { left: 26px; transform: rotate(-2deg); }
+        .net-string:nth-child(5) { left: 34px; transform: rotate(0deg); }
+        .net-string:nth-child(6) { left: 42px; transform: rotate(2deg); }
+        .net-string:nth-child(7) { left: 49px; transform: rotate(5deg); }
+        .net-string:nth-child(8) { left: 56px; transform: rotate(10deg); }
+        .net-string:nth-child(9) { left: 63px; transform: rotate(15deg); }
+
+        /* 横向网绳 */
+        .net-horizontal {
+            position: absolute;
+            width: 65px;
+            height: 1px;
+            background: rgba(255,255,255,0.5);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .net-horizontal:nth-of-type(10) { top: 20px; width: 60px; }
+        .net-horizontal:nth-of-type(11) { top: 40px; width: 50px; }
+        .net-horizontal:nth-of-type(12) { top: 60px; width: 35px; }
+
+        /* 进入按钮提示 */
+        .enter-hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14px;
+            color: var(--pink-light);
+            letter-spacing: 2px;
+            animation: hint-pulse 2s ease-in-out infinite;
+            white-space: nowrap;
+        }
+
+        @keyframes hint-pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* 篮球动画 */
+        .basketball {
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle at 30% 30%, #ff8c42, #e85d04, #bc4b00);
+            border-radius: 50%;
+            position: absolute;
+            top: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0;
+            z-index: 20;
+            box-shadow:
+                inset -5px -5px 15px rgba(0,0,0,0.3),
+                inset 5px 5px 15px rgba(255,200,150,0.3),
+                0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* 篮球纹路 */
+        .basketball::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: rgba(0,0,0,0.4);
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .basketball::after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* 篮球投篮动画 */
+        .basketball.shooting {
+            animation: shoot-ball 1.5s ease-in-out forwards;
+            opacity: 1;
+        }
+
+        @keyframes shoot-ball {
+            0% {
+                top: -100px;
+                transform: translateX(-50%) rotate(0deg) scale(1);
+            }
+            30% {
+                top: 60px;
+                transform: translateX(-50%) rotate(180deg) scale(0.9);
+            }
+            50% {
+                top: 90px;
+                transform: translateX(-50%) rotate(360deg) scale(0.85);
+            }
+            70% {
+                top: 140px;
+                transform: translateX(-50%) rotate(540deg) scale(0.8);
+            }
+            100% {
+                top: 250px;
+                transform: translateX(-50%) rotate(720deg) scale(0.7);
+                opacity: 0;
+            }
+        }
+
+        /* 篮网晃动动画 */
+        .net.swinging .net-string {
+            animation: net-swing 0.8s ease-out;
+        }
+
+        @keyframes net-swing {
+            0% { transform: rotate(var(--base-rotate)); }
+            25% { transform: rotate(calc(var(--base-rotate) + 10deg)); }
+            50% { transform: rotate(calc(var(--base-rotate) - 8deg)); }
+            75% { transform: rotate(calc(var(--base-rotate) + 5deg)); }
+            100% { transform: rotate(var(--base-rotate)); }
+        }
+
+        /* 漂浮篮球装饰 */
+        .floating-ball {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle at 30% 30%, #ff8c42, #e85d04);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-ball 6s ease-in-out infinite;
+        }
+
+        @keyframes float-ball {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(180deg); }
+        }
+
+        /* ==================== 主页面 ==================== */
+        .main-page {
+            position: relative;
+            z-index: 2;
+            min-height: 100vh;
+            opacity: 0;
+            transition: opacity 0.8s ease 0.5s;
+        }
+
+        .main-page.visible {
+            opacity: 1;
+        }
+
+        /* 主页面光晕 */
+        .ambient-light {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .light-1 {
+            width: 500px;
+            height: 500px;
+            background: rgba(255, 105, 180, 0.12);
+            top: -150px;
+            right: -150px;
+        }
+
+        .light-2 {
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 20, 147, 0.08);
+            bottom: -100px;
+            left: -100px;
+        }
+
+        .light-3 {
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 182, 193, 0.1);
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* 头部区域 */
+        .header {
+            padding: 60px 20px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header-badge {
+            display: inline-block;
+            padding: 8px 25px;
+            background: linear-gradient(135deg, var(--pink-dark) 0%, var(--pink-main) 100%);
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .header-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 10vw, 60px);
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, var(--pink-light) 50%, var(--rose-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header-subtitle {
+            font-size: 16px;
+            color: var(--rose-gold);
+            letter-spacing: 5px;
+            opacity: 0.8;
+        }
+
+        /* 篮球图标装饰 */
+        .basketball-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: radial-gradient(circle at 30% 30%, #ff8c42, #e85d04);
+            border-radius: 50%;
+            margin: 0 10px;
+            vertical-align: middle;
+            box-shadow: 0 3px 10px rgba(255, 140, 66, 0.4);
+        }
+
+        /* 个人简介区域 */
+        .profile-section {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, rgba(255,105,180,0.1) 0%, rgba(255,20,147,0.05) 100%);
+            border: 1px solid rgba(255,182,193,0.2);
+            border-radius: 30px;
+            padding: 40px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,105,180,0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-dark) 100%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            box-shadow:
+                0 10px 40px rgba(255, 20, 147, 0.4),
+                0 0 0 5px rgba(255, 182, 193, 0.3);
+            position: relative;
+        }
+
+        .profile-avatar::after {
+            content: '';
+            position: absolute;
+            width: 170px;
+            height: 170px;
+            border: 2px dashed rgba(255,182,193,0.4);
+            border-radius: 50%;
+            animation: rotate 15s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .profile-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            text-align: center;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #fff 0%, var(--pink-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-title {
+            text-align: center;
+            color: var(--rose-gold);
+            font-size: 14px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .profile-bio {
+            font-size: 15px;
+            line-height: 2;
+            color: rgba(255,255,255,0.8);
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,105,180,0.05);
+            border-radius: 20px;
+            border-left: 3px solid var(--pink-main);
+        }
+
+        .bio-placeholder {
+            color: rgba(255,182,193,0.5);
+            font-style: italic;
+        }
+
+        /* 标签区域 */
+        .tags-section {
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .tag {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, rgba(255,105,180,0.2) 0%, rgba(255,20,147,0.1) 100%);
+            border: 1px solid rgba(255,182,193,0.3);
+            border-radius: 25px;
+            font-size: 13px;
+            color: var(--pink-light);
+            transition: all 0.3s ease;
+        }
+
+        .tag:hover {
+            background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-dark) 100%);
+            color: #fff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.3);
+        }
+
+        /* 特色卡片区域 */
+        .features-section {
+            padding: 40px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 24px;
+            color: var(--pink-light);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--pink-main), var(--pink-dark));
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, rgba(255,105,180,0.08) 0%, rgba(255,20,147,0.03) 100%);
+            border: 1px solid rgba(255,182,193,0.15);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--pink-main);
+            box-shadow: 0 20px 40px rgba(255, 20, 147, 0.2);
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--pink-main) 0%, var(--pink-dark) 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 20px rgba(255, 20, 147, 0.3);
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .feature-content {
+            font-size: 14px;
+            line-height: 1.8;
+            color: rgba(255,255,255,0.7);
+            padding-left: 65px;
+        }
+
+        /* 底部区域 */
+        .footer {
+            padding: 40px 20px;
+            text-align: center;
+            border-top: 1px solid rgba(255,182,193,0.1);
+            margin-top: 40px;
+        }
+
+        .footer-text {
+            color: rgba(255,182,193,0.5);
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .footer-name {
+            color: var(--pink-main);
+            font-weight: 600;
+        }
+
+        /* 漂浮装饰元素 */
+        .decor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.15;
+        }
+
+        .decor-ball {
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle at 30% 30%, #ff8c42, #e85d04);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-40px) rotate(180deg); }
+        }
+
+        /* 粒子效果 */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 99;
+        }
+
+        .sparkle span {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--pink-main);
+            border-radius: 50%;
+            animation: sparkle-fly 1s ease-out forwards;
+            box-shadow: 0 0 10px var(--pink-main);
+        }
+
+        @keyframes sparkle-fly {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .hoop-container {
+                right: 50%;
+                transform: translate(50%, -50%) scale(0.8);
+                top: 60%;
+            }
+
+            .hoop-container:hover {
+                transform: translate(50%, -50%) scale(0.85);
+            }
+
+            .welcome-content {
+                margin-bottom: 180px;
+            }
+
+            .profile-card {
+                padding: 30px 20px;
+            }
+
+            .feature-content {
+                padding-left: 0;
+                margin-top: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 欢迎页面 -->
+    <div class="welcome-page" id="welcomePage">
+        <div class="pink-glow glow-1"></div>
+        <div class="pink-glow glow-2"></div>
+        <div class="pink-glow glow-3"></div>
+
+        <!-- 漂浮篮球装饰 -->
+        <div class="floating-ball" style="top: 15%; left: 10%; animation-delay: 0s;"></div>
+        <div class="floating-ball" style="top: 25%; right: 20%; animation-delay: 1s;"></div>
+        <div class="floating-ball" style="bottom: 30%; left: 15%; animation-delay: 2s;"></div>
+
+        <div class="welcome-content">
+            <h1 class="welcome-title">少爷</h1>
+            <p class="welcome-subtitle">泉信杜兰特</p>
+        </div>
+
+        <!-- 篮筐 - 右侧 -->
+        <div class="hoop-container" id="hoopContainer" onclick="shootBall()">
+            <div class="backboard">
+                <div class="backboard-inner"></div>
+            </div>
+            <div class="rim"></div>
+            <div class="net" id="net">
+                <div class="net-string" style="--base-rotate: -15deg;"></div>
+                <div class="net-string" style="--base-rotate: -10deg;"></div>
+                <div class="net-string" style="--base-rotate: -5deg;"></div>
+                <div class="net-string" style="--base-rotate: -2deg;"></div>
+                <div class="net-string" style="--base-rotate: 0deg;"></div>
+                <div class="net-string" style="--base-rotate: 2deg;"></div>
+                <div class="net-string" style="--base-rotate: 5deg;"></div>
+                <div class="net-string" style="--base-rotate: 10deg;"></div>
+                <div class="net-string" style="--base-rotate: 15deg;"></div>
+                <div class="net-horizontal"></div>
+                <div class="net-horizontal"></div>
+                <div class="net-horizontal"></div>
+            </div>
+            <div class="basketball" id="basketball"></div>
+            <div class="enter-hint">点击投篮进入</div>
+        </div>
+    </div>
+
+    <!-- 主页面背景光晕 -->
+    <div class="ambient-light light-1"></div>
+    <div class="ambient-light light-2"></div>
+    <div class="ambient-light light-3"></div>
+
+    <!-- 漂浮装饰 -->
+    <div class="decor" style="top: 20%; left: 5%;">
+        <div class="decor-ball" style="animation-delay: 0s;"></div>
+    </div>
+    <div class="decor" style="top: 60%; right: 8%;">
+        <div class="decor-ball" style="animation-delay: 2s;"></div>
+    </div>
+    <div class="decor" style="bottom: 20%; left: 10%;">
+        <div class="decor-ball" style="animation-delay: 4s;"></div>
+    </div>
+
+    <!-- 主页面 -->
+    <div class="main-page" id="mainPage">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="header-badge">BASKETBALL PRINCE</div>
+            <h1 class="header-title">
+                <span class="basketball-icon"></span>
+                少爷
+                <span class="basketball-icon"></span>
+            </h1>
+            <p class="header-subtitle">泉信杜兰特 · 氛围感男神</p>
+        </header>
+
+        <!-- 个人简介 -->
+        <section class="profile-section">
+            <div class="profile-card">
+                <div class="profile-avatar">
+                    🏀
+                </div>
+                <h2 class="profile-name">少爷</h2>
+                <p class="profile-title">ATMOSPHERE GOD · 氛围感男神</p>
+                <div class="profile-bio">
+                    <p class="bio-placeholder">[ 少爷的简介内容待补充... ]</p>
+                </div>
+
+                <div class="tags-section">
+                    <span class="tag">🏀 篮球达人</span>
+                    <span class="tag">✨ 氛围感</span>
+                    <span class="tag">👑 少爷气质</span>
+                    <span class="tag">🔥 泉信杜兰特</span>
+                    <span class="tag">💫 男神</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 特色展示 -->
+        <section class="features-section">
+            <h2 class="section-title">关于少爷</h2>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">🏀</div>
+                    <h3 class="feature-title">篮球实力</h3>
+                </div>
+                <p class="feature-content bio-placeholder">[ 篮球相关内容待补充... ]</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">氛围感</h3>
+                </div>
+                <p class="feature-content bio-placeholder">[ 氛围感相关内容待补充... ]</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">👑</div>
+                    <h3 class="feature-title">少爷风范</h3>
+                </div>
+                <p class="feature-content bio-placeholder">[ 少爷风范相关内容待补充... ]</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-header">
+                    <div class="feature-icon">💖</div>
+                    <h3 class="feature-title">特别的他</h3>
+                </div>
+                <p class="feature-content bio-placeholder">[ 更多内容待补充... ]</p>
+            </div>
+        </section>
+
+        <!-- 底部 -->
+        <footer class="footer">
+            <p class="footer-text">
+                Made with 💖 by <span class="footer-name">心驰工作室</span> 出品
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        let isAnimating = false;
+
+        // 点击篮筐投篮
+        function shootBall() {
+            if (isAnimating) return;
+            isAnimating = true;
+
+            const basketball = document.getElementById('basketball');
+            const net = document.getElementById('net');
+
+            // 篮球投篮动画
+            basketball.classList.add('shooting');
+
+            // 延迟后篮网晃动
+            setTimeout(() => {
+                net.classList.add('swinging');
+            }, 700);
+
+            // 创建粒子效果
+            setTimeout(() => {
+                const hoopContainer = document.getElementById('hoopContainer');
+                const rect = hoopContainer.getBoundingClientRect();
+                createSparkle(rect.left + rect.width / 2, rect.top + 150);
+            }, 800);
+
+            // 进入主页面
+            setTimeout(() => {
+                enterMainPage();
+            }, 1500);
+        }
+
+        // 进入主页面
+        function enterMainPage() {
+            const welcomePage = document.getElementById('welcomePage');
+            const mainPage = document.getElementById('mainPage');
+
+            welcomePage.classList.add('hidden');
+            mainPage.classList.add('visible');
+        }
+
+        // 粉色粒子效果
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('span');
+                const angle = (i / 15) * Math.PI * 2;
+                const distance = 50 + Math.random() * 50;
+                particle.style.setProperty('--x', Math.cos(angle) * distance + 'px');
+                particle.style.setProperty('--y', Math.sin(angle) * distance + 'px');
+                sparkle.appendChild(particle);
+            }
+
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 1000);
+        }
+
+        // 页面点击粒子效果
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.hoop-container') && !e.target.closest('.welcome-page')) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+    </script>
+</body>
+</html>
